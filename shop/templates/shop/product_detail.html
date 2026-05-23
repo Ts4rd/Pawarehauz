@@ -1,0 +1,144 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row g-5">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            <img src="{{ product.image }}" class="img-fluid rounded shadow-sm w-100" alt="{{ product.title }}">
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-6">
+            <h2 class="fw-bold">{{ product.title }}</h2>
+            <p class="text-muted mb-1">{{ product.category.name }}</p>
+            <h4 class="text-primary fw-semibold mb-3">₱{{ product.price }}</h4>
+
+            <p class="mb-4">{{ product.description }}</p>
+
+            <p class="mb-3">
+                <span class="fw-semibold">Stock:</span>
+                {% if product.stock > 0 %}
+                    <span class="text-success">{{ product.stock }} available</span>
+                {% else %}
+                    <span class="text-danger">Out of stock</span>
+                {% endif %}
+            </p>
+
+            <form method="post" action="{% url 'add_to_cart' product.id %}" id="add-to-cart-form">
+                {% csrf_token %}
+                <div class="input-group mb-3 w-50">
+                    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control">
+                    <button type="submit" class="btn btn-outline-primary">Add to Cart</button>
+                    <button class="btn btn-primary flex-grow-1 buy-now-btn" data-product-id="{{ product.id }}" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <i class="fas fa-bolt me-2"></i>Buy Now
+                    </button>
+                    <style>
+                        .buy-now-btn:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+                        }
+                    </style>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const addToCartForm = document.getElementById('add-to-cart-form');
+        
+        if (addToCartForm) {
+            addToCartForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const url = this.action;
+                console.log('Submitting to URL:', url);
+                
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+                    
+                    console.log('Response status:', response.status);
+                    const data = await response.json();
+                    console.log('Response data:', data);
+                    
+                    if (response.ok) {
+                        if (typeof updateCartCount === 'function') {
+                            updateCartCount(data.cart_count);
+                            showToast(data.message);
+                        } else {
+                            console.error('updateCartCount function not found');
+                        }
+                    } else {
+                        showToast('Failed to add product to cart', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showToast('An error occurred. Please try again.', 'error');
+                }
+            });
+        }
+    });
+
+    
+        // Buy Now functionality
+        const buyNowButtons = document.querySelectorAll('.buy-now-btn');
+        buyNowButtons.forEach(button => {
+            button.addEventListener('click', async function(e) {
+                e.preventDefault();
+                const productId = this.dataset.productId;
+                const button = this;
+                
+                try {
+                    // Add loading state
+                    button.disabled = true;
+                    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+                    
+                    const response = await fetch(`/buy-now/${productId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        // Show success message
+                        showToast(data.message);
+                        // Redirect to success page
+                        window.location.href = data.redirect_url;
+                    } else {
+                        showToast(data.message, 'error');
+                        if (data.redirect_url) {
+                            // If we need to redirect to add address
+                            window.location.href = data.redirect_url;
+                        } else {
+                            // Reset button state
+                            button.disabled = false;
+                            button.innerHTML = '<i class="fas fa-bolt me-2"></i>Buy Now';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showToast('An error occurred. Please try again.', 'error');
+                    // Reset button state
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-bolt me-2"></i>Buy Now';
+                }
+            });
+        });
+
+</script>
+{% endblock %}

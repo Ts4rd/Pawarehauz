@@ -1,0 +1,416 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}PawerHauz-Best Deals{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark text-white">
+                <img src="https://c8.alamy.com/comp/2AKGT2Y/electronics-and-devices-promotional-sale-banner-with-full-shopping-cart-technology-and-online-shopping-concept-2AKGT2Y.jpg" class="card-img" alt="Special Deals" style="height: 45vh; object-fit: cover; opacity: 1;">
+                <div class="card-img-overlay d-flex align-items-center justify-content-center">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Deals -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-4">Featured Deals</h2>
+        </div>
+        {% for deal in featured_deals %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/cn-11134207-7ras8-m6vz97cpw6ff8d.webp" class="card-img-top" alt="{{ deal.product.name }}">
+                    <div class="position-absolute top-0 end-0 bg-danger text-white p-2 rounded-bottom-left">
+                        -50% OFF
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Soldering kit</h5>
+                    <p class="card-text text-muted">60W Electric Soldering Iron Tool Kit Electric Adjustable Welding Repair Tool</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₱1299</span>
+                            <span class="h5 ms-2 text-danger">₱649</span>
+                        </div>
+                        <span class="badge bg-warning text-dark">Limited Time</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_detail' deal.product.id %}" class="btn btn-primary w-100">Buy now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7r98x-lzr2xkrnrqwufa.webp" class="card-img-top" alt="Multifunctional Pliers">
+                    <div class="position-absolute top-0 end-0 bg-danger text-white p-2 rounded-bottom-left">
+                       -35% OFF
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Multifunctional Pliers</h5>
+                    <p class="card-text text-muted">3PCS Set Heavy Duty Pliers Tool Vise 8in Long Nose Pliers /Wire pliers 6in Bevel pliers</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₱199</span>
+                            <span class="h5 ms-2 text-danger">₱129</span>
+                        </div>
+                        <span class="badge bg-warning text-dark">Limited Time</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_detail' deal.product.id %}" class="btn btn-primary w-100">Buy now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/20a7d7869dad64248c1d24b6ecb9f4d0.webp" class="card-img-top" alt="{{ deal.product.name }}">
+                    <div class="position-absolute top-0 end-0 bg-danger text-white p-2 rounded-bottom-left">
+                        -28% OFF
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Smart robot kit</h5>
+                    <p class="card-text text-muted">[Ready Stock] TSCINBUNY Amazing Creative STEM Gift 2WD Self-Balancing</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₱3,522</span>
+                            <span class="h5 ms-2 text-danger">₱2,535</span>
+                        </div>
+                        <span class="badge bg-warning text-dark">Limited Time</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_detail' deal.product.id %}" class="btn btn-primary w-100">Buy now</a>
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+
+    <!-- Featured Products with Tech Animation -->
+<section class="py-5 featured-products">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-primary">Featured Computer Brands</h2>
+                <p class="text-muted">High-quality computer parts for your pc build</p>
+            </div>
+            <div class="col-lg-6 text-lg-end">
+                <a href="{% url 'deals' %}" class="btn btn-outline-primary">HOT DEALS!</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            <!-- Product 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 product-card">
+                    <div class="badge-container">
+                        <span class="badge bg-success">NEW OFFER!</span>
+                    </div>
+                    <div class="product-image-container">
+                        <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7ras8-m400psyv2fk534.webp" class="card-img-top" alt="Microcontroller">
+                        <div class="circuit-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Dell System unit</h5>
+                        <p class="card-text text-muted">for offices and schools</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">
+                                <span class="old-price">₱3590</span>
+                                <span class="new-price">₱3249</span>
+                            </div>
+                            <a href="{% url 'product_list' %}" class="btn btn-sm btn-primary add-to-cart"><i class="bi bi-cart-plus"></i> Add</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 product-card">
+                    <div class="badge-container">
+                        <span class="badge bg-danger">80% OFF</span>
+                    </div>
+                    <div class="product-image-container">
+                        <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7qul3-lg0tkvvltieo1b.webp" class="card-img-top" alt="Sensor Kit">
+                        <div class="circuit-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">ATX PC Power Cable</h5>
+                        <p class="card-text text-muted">High quality pc connectors</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">
+                                <span class="new-price">₱35.99</span>
+                            </div>
+                            <a href="{% url 'product_list' %}" class="btn btn-sm btn-primary add-to-cart"><i class="bi bi-cart-plus"></i> Add</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 product-card">
+                    <div class="badge-container">
+                        <span class="badge bg-success">NEW</span>
+                    </div>
+                    <div class="product-image-container">
+                        <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7ras8-m2avjxib11oc6d.webp" class="card-img-top" alt="Motherboard">
+                        <div class="circuit-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Intel Motherboard ATX</h5>
+                        <p class="card-text text-muted">8GB RAM, Quad-core CPU, WiFi</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">
+                                <span class="new-price">₱7599</span>
+                            </div>
+                            <a href="{% url 'product_list' %}" class="btn btn-sm btn-primary add-to-cart"><i class="bi bi-cart-plus"></i> Add</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 product-card">
+                    <div class="badge-container">
+                        <span class="badge bg-danger">Best Deals!</span>
+                    </div>
+                    <div class="product-image-container">
+                        <img src="https://down-ph.img.susercontent.com/file/5b4bb11476530050ebd1ee13d6474a82.webp" class="card-img-top" alt="LED Kit">
+                        <div class="circuit-overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">GTX 650 GRAPHICS CARD</h5>
+                        <p class="card-text text-muted">8GB DDR5, 140HZ REFRESH RATE</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="price">
+                                <span class="new-price">₱2499</span>
+                            </div>
+                            <a href="{% url 'product_list' %}" class="btn btn-sm btn-primary add-to-cart"><i class="bi bi-cart-plus"></i> Add</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Daily Deals -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="mb-4">Daily Deals</h2>
+        </div>
+        {% for deal in daily_deals %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/cn-11134207-7ras8-m19nmw35d96r99.webp" class="card-img-top" alt="{{ deal.product.name }}">
+                    <div class="position-absolute top-0 end-0 bg-primary text-white p-2 rounded-bottom-left">
+                        Today's Deal
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">Silverflo 902D-III Rework Soldering Station 2 in 1 Hot Air Gun Welding Station with 3 Pre-set Channels,Sleep Mode for SMD Rework</h6>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-danger">₱549</span>
+                        <span class="text-muted small">Ends in 2 days</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm w-100">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7rasi-m3n1fxj6y433b3.webp" class="card-img-top" alt="solar panel">
+                    <div class="position-absolute top-0 end-0 bg-primary text-white p-2 rounded-bottom-left">
+                        Today's Deal
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">300 watts Solar Panel 18Volt </h6>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-danger">₱299</span>
+                        <span class="text-muted small">Ends in 1 day</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm w-100">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/cn-11134207-7r98o-ln6o6v6yve1l27.webp" class="card-img-top" alt="{{ deal.product.name }}">
+                    <div class="position-absolute top-0 end-0 bg-primary text-white p-2 rounded-bottom-left">
+                        Today's Deal
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">16x16 Programmable, WS2812B</h6>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-danger">₱24.99</span>
+                        <span class="text-muted small">Ends in {{ deal.time_remaining }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm w-100">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="position-relative">
+                    <img src="https://down-ph.img.susercontent.com/file/cn-11134207-7ras8-m9pl8p0otzuk95.webp" class="card-img-top" alt="wireless headphones">
+                    <div class="position-absolute top-0 end-0 bg-primary text-white p-2 rounded-bottom-left">
+                        Today's Deal
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">Wireless Bluetooth headphone -30dB Passive</h6>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-danger">₱147</span>
+                        <span class="text-muted small">Ends in {{ deal.time_remaining }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm w-100">Shop Now</a>
+                </div>
+            </div>
+        </div>
+        
+        {% endfor %}
+    </div>
+
+    <!-- PISO Deals Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="mb-4 text-success"><i class="bi bi-cash-coin"></i> PISO Deals</h2>
+    </div>
+    <!-- Piso Deal Product 1 -->
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="position-relative">
+                <img src="https://down-ph.img.susercontent.com/file/ph-11134201-7r98x-lz0m3aiusflq3c.webp" class="card-img-top" alt="USB LED Light">
+                <span class="badge bg-success position-absolute top-0 start-0 m-2 px-3 py-2 fs-6 shadow">₱1 ONLY!</span>
+            </div>
+            <div class="card-body">
+                <h6 class="card-title fw-bold">USB LED Light</h6>
+                <p class="card-text text-muted small">Perfect for laptops, power banks, and more!</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+<a href="{% url 'product_list' %}?category=17" class="btn btn-success btn-sm w-100">Grab for 1.00</a>
+            </div>
+        </div>
+    </div>
+    <!-- Piso Deal Product 2 -->
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="position-relative">
+                <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7r98z-m03zcwstruo4e7.webp" class="card-img-top" alt="Cable Organizer">
+                <span class="badge bg-success position-absolute top-0 start-0 m-2 px-3 py-2 fs-6 shadow">₱1 ONLY!</span>
+            </div>
+            <div class="card-body">
+                <h6 class="card-title fw-bold">Cable Organizer Clip</h6>
+                <p class="card-text text-muted small">  </p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+<a href="{% url 'product_list' %}?category=17" class="btn btn-success btn-sm w-100">Grab for 1.00</a>
+            </div>
+        </div>
+    </div>
+    <!-- Piso Deal Product 3 -->
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="position-relative">
+                <img src="https://down-ph.img.susercontent.com/file/sg-11134201-7reql-m8o31r8k3bgg69.webp" class="card-img-top" alt="Dust Plug">
+                <span class="badge bg-success position-absolute top-0 start-0 m-2 px-3 py-2 fs-6 shadow">₱1 ONLY!</span>
+            </div>
+            <div class="card-body">
+                <h6 class="card-title fw-bold">Silicone Dust Plug</h6>
+                <p class="card-text text-muted small">Protect your phone ports from dust.</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+<a href="{% url 'product_list' %}?category=17" class="btn btn-success btn-sm w-100">Grab for 1.00</a>
+            </div>
+        </div>
+    </div>
+    <!-- Piso Deal Product 4 -->
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 border-success shadow-sm">
+            <div class="position-relative">
+                <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7rasd-m5b89m3pnk7u84.webp" class="card-img-top" alt="Keychain Light">
+                <span class="badge bg-success position-absolute top-0 start-0 m-2 px-3 py-2 fs-6 shadow">₱1 ONLY!</span>
+            </div>
+            <div class="card-body">
+                <h6 class="card-title fw-bold">Mini Keychain Flashlight</h6>
+                <p class="card-text text-muted small">Handy light for emergencies.</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+                <a href="{% url 'product_list' %}?category=17" class="btn btn-success btn-sm w-100">Grab for ₱1.00</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End of PISO Deals Section -->
+
+    <!-- Flash Sales -->
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Flash Sales</h2>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="mb-2">Flash Sale Ending Soon!</h4>
+                            <p class="text-muted mb-3">Hurry up! These deals won't last long.</p>
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <span class="h2 mb-0 text-danger">₱{{ flash_sale.discounted_price }}</span>
+                                    <span class="text-decoration-line-through text-muted">₱{{ flash_sale.original_price }}</span>
+                                </div>
+                                <div class="countdown-timer">
+                                    <div class="d-flex">
+                                        <div class="text-center me-2">
+                                            <span class="badge bg-danger p-2">{{ flash_sale.hours }}</span>
+                                            <small class="d-block text-muted">Hours</small>
+                                        </div>
+                                        <div class="text-center me-2">
+                                            <span class="badge bg-danger p-2">{{ flash_sale.minutes }}</span>
+                                            <small class="d-block text-muted">Minutes</small>
+                                        </div>
+                                        <div class="text-center">
+                                            <span class="badge bg-danger p-2">{{ flash_sale.seconds }}</span>
+                                            <small class="d-block text-muted">Seconds</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <img src="https://down-ph.img.susercontent.com/file/ph-11134207-7qukz-liwpdlzr2v6k2b.webp" class="img-fluid rounded" alt="hot air gun">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

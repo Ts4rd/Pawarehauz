@@ -1,0 +1,70 @@
+{% extends "shop/base.html" %}
+{% block title %}Careers | PawareHauz{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background: #f8f9fa;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold" style="color: #36227e;">Join Our Team</h1>
+      <p class="lead text-muted">Shape the future of e-commerce with PawareHauz. Discover exciting career opportunities and grow with us!</p>
+    </div>
+
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Careers at PawareHauz" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-3" style="color: #36227e;">Why Work With Us?</h3>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Collaborative & inclusive culture</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Opportunities for growth and learning</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Competitive compensation & benefits</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Flexible work arrangements</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <h2 class="fw-bold mb-4" style="color: #36227e;">Current Openings</h2>
+      <div class="row g-4">
+        <!-- Example Job Card -->
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Frontend Developer</h5>
+              <p class="card-text text-muted">Build beautiful and responsive user interfaces for our e-commerce platform.</p>
+              <ul class="small mb-3">
+                <li>Location: Remote</li>
+                <li>Type: Full-time</li>
+                <li>Experience: 2+ years</li>
+              </ul>
+              <a href="mailto:careers@pawarehauz.com?subject=Application%20for%20Frontend%20Developer" class="btn btn-primary" style="background: #36227e; border: none;">Apply Now</a>
+            </div>
+          </div>
+        </div>
+        <!-- Add more job cards as needed -->
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Customer Support Specialist</h5>
+              <p class="card-text text-muted">Deliver exceptional service and support to our valued customers.</p>
+              <ul class="small mb-3">
+                <li>Location: On-site (Lagos)</li>
+                <li>Type: Full-time</li>
+                <li>Experience: 1+ years</li>
+              </ul>
+              <a href="mailto:careers@pawarehauz.com?subject=Application%20for%20Customer%20Support%20Specialist" class="btn btn-primary" style="background: #36227e; border: none;">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded shadow p-4">
+      <h4 class="fw-bold mb-3" style="color: #36227e;">Didn’t find a suitable role?</h4>
+      <p class="mb-3">We’re always looking for talented individuals. Send your CV and a short cover letter to <a href="mailto:careers@pawarehauz.com" class="text-decoration-none" style="color: #36227e;">careers@pawarehauz.com</a>.</p>
+      <a href="{% url 'about_us' %}" class="btn btn-outline-primary" style="border-color: #36227e; color: #36227e;">Learn more about us</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
